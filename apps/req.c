@@ -457,8 +457,8 @@ int req_main(int argc, char **argv)
     if (x509 && infile == NULL)
         newreq = 1;
 
-    /* TODO: simplify this as pkey is still always NULL here */
-    private = newreq && (pkey == NULL) ? 1 : 0;
+    /* pkey is always NULL here, so it does not need to be checked */
+    private = newreq;
 
     if (!app_passwd(passargin, passargout, &passin, &passout)) {
         BIO_printf(bio_err, "Error getting passwords\n");
